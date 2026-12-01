@@ -1,0 +1,29 @@
+{
+  "stationCount": 2,
+  "jobs": [
+    {
+      "id": "foil insert",
+      "readyMinute": 12,
+      "dueMinute": 18,
+      "durationMinutes": 8
+    },
+    {
+      "id": "catalog",
+      "readyMinute": 5,
+      "dueMinute": 13,
+      "durationMinutes": 10
+    },
+    {
+      "id": "jacket",
+      "readyMinute": 5,
+      "dueMinute": 22,
+      "durationMinutes": 4
+    },
+    {
+      "id": "tickets",
+      "readyMinute": 5,
+      "dueMinute": 15,
+      "durationMinutes": 6
+    }
+  ]
+}
