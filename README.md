@@ -30,3 +30,9 @@ plan.
 
 After building, run `python check.py` with Python 3.11 or newer.
 The checks cover the sample, edge cases, and invalid inputs.
+
+## Report field `longestWaitMinutes`
+
+Longest time between a job becoming ready and starting proof, in minutes. Zero for no jobs.
+
+Every JSON object must have unique field names, including nested records.

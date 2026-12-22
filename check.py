@@ -43,3 +43,22 @@ assert [row["station"] for row in future["assignments"]] == [1, 2, 3, 1]
 assert "positive durations" in variant({**sample, "jobs": [{**sample["jobs"][0], "durationMinutes": 0}]}, 2)
 assert "between 1 and 50" in variant({**sample, "stationCount": 0}, 2)
 print("Sample, edge case and invalid input checks passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'stationCount': 1, 'jobs': [{'id': 'a', 'readyMinute': 0, 'dueMinute': 3, 'durationMinutes': 5}, {'id': 'b', 'readyMinute': 2, 'dueMinute': 5, 'durationMinutes': 2}]})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    args = ['dotnet', 'bin/Release/net8.0/App.dll'] + [str(path)]
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["longestWaitMinutes"] == 3, actual
+    path.write_text("{" + json.dumps(next(iter(data))) + ":-1," + json.dumps(data)[1:], encoding="utf-8")
+    duplicate = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert duplicate.returncode == 2 and b"Duplicate field" in duplicate.stderr, duplicate
+
+    data.update({'stationCount': 0})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("longestWaitMinutes and input validation passed.")
